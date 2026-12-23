@@ -37,23 +37,6 @@ function External({ href, children, className = "text-link" }: { href: string; c
 function SectionTitle({ number, label, title, subtitle }: { number: string; label: string; title: string; subtitle?: string }) {
   return <div className="section-heading"><div className="eyebrow"><span>{number}</span><span className="mini-line"/>{label}</div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>;
 }
-function Architecture({ lang, selected, onSelect }: { lang: Lang; selected: number; onSelect: (i: number) => void }) {
-  const nodeNames = [lang === "pt" ? "APIs" : "APIs", lang === "pt" ? "Interface" : "Interface", lang === "pt" ? "Dados & cloud" : "Data & cloud", lang === "pt" ? "Automação" : "Automation"];
-  return <div className="architecture" aria-label={lang === "pt" ? "Explore minhas áreas" : "Explore my areas"}>
-    <div className="architecture-top"><span>HS / SYSTEMS</span><span className="diagram-live"><i/> {lang === "pt" ? "INTERATIVO" : "INTERACTIVE"}</span></div>
-    <div className="diagram">
-      <svg className="diagram-lines" viewBox="0 0 500 350" preserveAspectRatio="none" aria-hidden="true">
-        <defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="currentColor" strokeWidth=".6" opacity=".12"/></pattern></defs>
-        <rect width="500" height="350" fill="url(#grid)"/><circle cx="250" cy="175" r="120" stroke="currentColor" opacity=".1" fill="none"/><circle cx="250" cy="175" r="84" stroke="currentColor" opacity=".16" fill="none"/>
-        <path d="M250 175H102V75M250 175H398V75M250 175H102V275M250 175H398V275" stroke="currentColor" strokeWidth="1.2" fill="none" strokeDasharray="4 5" opacity=".46"/>
-        <circle cx="250" cy="175" r="14" fill="currentColor" opacity=".16"/><circle cx="250" cy="175" r="4" fill="currentColor"/>
-      </svg>
-      <div className="diagram-center" aria-hidden="true"><span>HS</span><small>FULL STACK</small></div>
-      {["01","02","03","04"].map((n,i)=><button key={n} type="button" onClick={()=>onSelect(i)} className={"diagram-node node-"+i+(selected===i?" selected":"")} aria-pressed={selected===i}><span>{n}</span><strong>{nodeNames[i]}</strong><span className="node-indicator">↗</span></button>)}
-    </div>
-    <div className="diagram-description" aria-live="polite"><div><span className="eyebrow">{domains[selected].number} / 04</span><h3>{domains[selected].name[lang]}</h3></div><p>{domains[selected].description[lang]}</p><div className="diagram-chips">{domains[selected].stack.slice(0,4).map(s=><span key={s}>{s}</span>)}</div></div>
-  </div>;
-}
 function ProjectVisual({ project, lang }: { project: Project; lang: Lang }) {
   if (project.image) return <div className="project-visual image-visual"><img loading="lazy" src={"/static/images/"+project.image} alt={project.name}/><div className="image-caption"><span>PROJECT / {project.name}</span><Icon name="external" size={15}/></div></div>;
   if (project.visual==="civic") return <div className="project-visual civic-visual"><img loading="lazy" src="/static/images/reclame-cidade-logo.png" alt="Reclame Cidade"/><div className="visual-foot"><span>CIVIC TECH</span><span>{lang==="pt"?"Projeto autoral":"Independent project"}</span></div></div>;
@@ -110,7 +93,6 @@ function App() {
           <div className="hero-actions"><a className="button primary" href="#projetos">{say("Conheça meu trabalho","Explore my work")}<Icon name="arrow"/></a><a className="button secondary" href={cvHref} download>{say("Currículo","Résumé")}<Icon name="down"/></a></div>
           <div className="hero-meta"><span>{say("Atualmente","Currently")} <strong>Intellux</strong></span><span className="meta-divider"/><span>{say("Fundador","Founder")} <strong>Reclame Cidade</strong></span></div>
         </div>
-        <Architecture lang={lang} selected={selectedDomain} onSelect={setSelectedDomain}/>
         <div className="hero-bottom"><span>01 / 06</span><a href="#sobre">{say("Role para explorar","Scroll to explore")} <span>↓</span></a><span>{say("Pindamonhangaba, São Paulo","São Paulo, Brazil")}</span></div>
       </section>
 
