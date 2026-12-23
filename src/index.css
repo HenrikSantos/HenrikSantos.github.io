@@ -15,45 +15,46 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 
-/* A small, cursor-local gravitational lens; nothing moves in the page layout. */
+/* White orbital refraction, selected from the six local variations. */
 .hero .hero-title{position:relative;width:fit-content;max-width:100%;margin-inline:auto;isolation:isolate}
 .title-lens{display:none}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .title-lens{
-    --lens-size:clamp(130px,12vw,172px);
+    --lens-size:clamp(123px,12vw,184px);
     position:absolute;display:block;pointer-events:none;z-index:2;
     left:var(--lens-x,50%);top:var(--lens-y,50%);
     width:var(--lens-size);height:var(--lens-size);
-    transform:translate(-50%,-50%) scale(.72);
-    opacity:0;transition:opacity .23s ease,transform .27s cubic-bezier(.2,.75,.25,1);
-    border-radius:50%;filter:drop-shadow(0 9px 13px #12161030);
-    user-select:none;
+    transform:translate(-50%,-50%) scale(.83);
+    opacity:0;transition:opacity .17s ease,transform .23s ease;
+    border-radius:50%;isolation:isolate;user-select:none;
   }
   .hero-title[data-lens-active="true"] .title-lens{opacity:1;transform:translate(-50%,-50%) scale(1)}
   .lens-filter{position:absolute;pointer-events:none}
   .lens-glass{
     position:absolute;inset:0;overflow:hidden;border-radius:50%;
-    background:radial-gradient(circle at 42% 35%,#64745d 0%,#364238 39%,#202a24 63%,#485543 82%,#8c927a 100%);
-    box-shadow:inset 0 0 18px #171d17a8,inset 0 0 2px 1px #f9f3d6a8;
+    background:var(--paper);
+    mask-image:radial-gradient(circle,#000 0%,#000 66%,transparent 72%);
   }
   .lens-field{position:absolute;inset:0;overflow:hidden}
   .lens-copy{
     position:absolute;display:block;width:var(--lens-title-width,850px);
     left:calc(var(--lens-size)/2 - var(--lens-x,0px));
     top:calc(var(--lens-size)/2 - var(--lens-y,0px));
-    color:#f5efdc;text-align:inherit;font:inherit;letter-spacing:inherit;
-    text-shadow:0 0 5px #e3d6ad70;
+    color:var(--ink);text-align:inherit;font:inherit;letter-spacing:inherit;
   }
-  .hero-title .lens-copy em{color:#dbe4b6}
+  .hero-title .lens-copy em{color:var(--olive)}
   .lens-horizon{
-    position:absolute;inset:27%;border-radius:50%;background:#080e0c;
-    box-shadow:0 0 1px 1px #020504,0 0 0 2px #f3d99f,0 0 8px 3px #d0bd7999,0 0 20px 7px #b0b47c68;
+    position:absolute;inset:24%;border-radius:50%;border:1px solid #fff;
+    box-shadow:0 0 6px #fffb,inset 0 0 6px #fff9;
+    transform:rotate(-20deg) scaleY(.92);
   }
   .lens-rim{
-    position:absolute;inset:1px;border-radius:50%;border:1px solid #f6eedab0;
-    box-shadow:inset 0 0 7px #f9e5b857,inset 0 0 24px #0b100f60;
-    background:radial-gradient(ellipse at 29% 16%,#fce7b72e,transparent 36%),linear-gradient(155deg,#ffedc71f,transparent 34%,transparent 69%,#17231b36);
+    position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle,transparent 36%,#fff5 51%,transparent 53%,transparent 62%,#fff9 67%,transparent 70%);
   }
-  [data-theme="dark"] .title-lens{filter:drop-shadow(0 0 16px #c3d3a82e)}
+  .lens-orbit{
+    position:absolute;inset:7%;border-radius:50%;transform:rotate(-34deg) scaleY(.7);
+    border:1px solid #fffb;box-shadow:0 0 10px #fff5;
+  }
 }
 @media(max-width:850px){.hero .hero-title{margin-inline:0}}

@@ -42,7 +42,7 @@ function HeroTitle({ first, last }: { first: string; last: string }) {
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
     const canvas = document.createElement("canvas");
-    const size = 128;
+    const size = 256;
     canvas.width = canvas.height = size;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -52,11 +52,14 @@ function HeroTitle({ first, last }: { first: string; last: string }) {
         const dx = (x + 0.5 - size / 2) / (size / 2);
         const dy = (y + 0.5 - size / 2) / (size / 2);
         const r = Math.hypot(dx, dy);
-        // Radial lensing peaks just outside the horizon and falls to zero at the rim.
-        const strength = Math.exp(-Math.pow((r - 0.52) / 0.29, 2)) * Math.max(0, 1 - r) * 1.7;
+        // Orbital refraction: radial bending plus a small tangential twist.
+        const u = dx / Math.max(r, 0.001);
+        const v = dy / Math.max(r, 0.001);
+        const strength = Math.exp(-Math.pow((r - 0.49) / 0.25, 2)) * Math.max(0, 1 - r) * 1.6;
+        const twist = strength * 0.38;
         const offset = 4 * (y * size + x);
-        map.data[offset] = Math.round(128 - 115 * dx / Math.max(r, 0.001) * strength);
-        map.data[offset + 1] = Math.round(128 - 115 * dy / Math.max(r, 0.001) * strength);
+        map.data[offset] = Math.round(128 - 115 * (u * strength - v * twist));
+        map.data[offset + 1] = Math.round(128 - 115 * (v * strength + u * twist));
         map.data[offset + 2] = 128;
         map.data[offset + 3] = 255;
       }
@@ -81,7 +84,7 @@ function HeroTitle({ first, last }: { first: string; last: string }) {
       {lensMap && <svg className="lens-filter" width="0" height="0" aria-hidden="true"><defs>
         <filter id="hero-gravity" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
           <feImage href={lensMap} x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="field"/>
-          <feDisplacementMap in="SourceGraphic" in2="field" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+          <feDisplacementMap in="SourceGraphic" in2="field" scale="36" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
       </defs></svg>}
       <span className="lens-glass"><span className="lens-field" style={lensMap ? { filter: "url(#hero-gravity)" } : undefined}>
@@ -89,6 +92,7 @@ function HeroTitle({ first, last }: { first: string; last: string }) {
       </span></span>
       <span className="lens-horizon"/>
       <span className="lens-rim"/>
+      <span className="lens-orbit"/>
     </span>
   </h1>;
 }
