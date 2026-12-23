@@ -9,7 +9,6 @@ const sections = [
   { id: "contato", pt: "Contato", en: "Contact" },
 ];
 const filters = [
-  { id: "featured", pt: "Destaques", en: "Featured" },
   { id: "all", pt: "Todos", en: "All" },
   { id: "full", pt: "Full stack", en: "Full stack" },
   { id: "front", pt: "Frontend", en: "Frontend" },
@@ -66,7 +65,7 @@ function App() {
   const [dark,setDark] = useState(()=>localStorage.getItem("henrik-theme")==="dark");
   const [mobileMenu,setMobileMenu]=useState(false);
   const [selectedDomain,setSelectedDomain]=useState(0);
-  const [filter,setFilter]=useState("featured");
+  const [filter,setFilter]=useState("all");
   const [openJobs,setOpenJobs]=useState<string[]>(["Intellux"]);
   const [showEarly,setShowEarly]=useState(false);
   const [currentProject,setCurrentProject]=useState<Project|null>(null);
@@ -86,7 +85,7 @@ function App() {
   useEffect(()=>{const dialog=dialogRef.current;if(currentProject&&dialog&&!dialog.open)dialog.showModal(); else if(!currentProject&&dialog?.open)dialog.close();},[currentProject]);
   useEffect(()=>()=>{if(copyTimer.current!==undefined)window.clearTimeout(copyTimer.current)},[]);
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(profile.email);setCopied(true);if(copyTimer.current)clearTimeout(copyTimer.current);copyTimer.current=window.setTimeout(()=>setCopied(false),2200);}catch{window.location.href="mailto:"+profile.email;}};
-  const shown=projects.filter(p=>filter==="all"||(filter==="featured"?p.featured:p.category===filter));
+  const shown=projects.filter(p=>filter==="all"||p.category===filter).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
   const toggleJob=(company:string)=>setOpenJobs(prev=>prev.includes(company)?prev.filter(x=>x!==company):[...prev,company]);
   return <>
     <a className="skip-link" href="#main">{say("Pular para o conteúdo","Skip to content")}</a>
