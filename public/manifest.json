@@ -1,24 +1,11 @@
 {
-  "name": "Henrik Santos - Portfólio",
-  "short_name": "Henrik Dev",
-  "description": "Portfólio de Henrik Santos - Desenvolvedor Web Full Stack",
-  "start_url": "/HenrikSantos.github.io/",
-  "display": "standalone",
-  "background_color": "#082b34",
-  "theme_color": "#24c0eb",
-  "orientation": "portrait-primary",
-  "icons": [
-    {
-      "src": "/static/images/code-icon.webp",
-      "sizes": "192x192",
-      "type": "image/webp",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/static/images/code-icon.webp",
-      "sizes": "512x512",
-      "type": "image/webp",
-      "purpose": "any maskable"
-    }
-  ]
+  "name":"Henrik Santos | Portfólio",
+  "short_name":"Henrik Santos",
+  "description":"Desenvolvedor Full Stack: SaaS, APIs, Cloud e IA.",
+  "start_url":"/",
+  "scope":"/",
+  "display":"standalone",
+  "background_color":"#f3f0e8",
+  "theme_color":"#4d604a",
+  "icons":[{"src":"/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
 }

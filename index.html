@@ -1,36 +1,25 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/webp" href="/static/images/code-icon.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Henrik Santos - Desenvolvedor Web Full Stack. Portfólio com projetos em React, TypeScript, NestJS e mais." />
-    <meta name="theme-color" content="#24c0eb" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Henrik Santos | Desenvolvedor Full Stack</title>
+    <meta name="description" content="Henrik Santos, desenvolvedor Full Stack. SaaS, APIs, infraestrutura cloud, TypeScript, React, NestJS, automação e IA generativa." />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Henrik Santos | Full Stack Developer" />
+    <meta property="og:description" content="Software com propósito. Experiência, projetos, tecnologias e currículo." />
+    <meta property="og:url" content="https://henriksantos.github.io/" />
+    <link rel="canonical" href="https://henriksantos.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/static/images/code-icon.webp" />
-    <title>Henrik Santos | Desenvolvedor Web</title>
-    <style>
-      @view-transition {
-        navigation: auto;
-      }
-    </style>
   </head>
   <body>
-    <div id="root" class="min-h-screen text-[#d5f6ff]"></div>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js')
-            .then((registration) => {
-              console.log('SW registered:', registration.scope);
-            })
-            .catch((error) => {
-              console.log('SW registration failed:', error);
-            });
-        });
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
       }
     </script>
   </body>
