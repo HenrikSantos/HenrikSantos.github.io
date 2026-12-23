@@ -43,10 +43,10 @@ export const education = [
 export const certifications = [
   { title: "CCNA: Introduction to Networks", provider: "Cisco", date: t("Dez. 2026", "Dec. 2026"), link: "https://www.netacad.com/recognitions/verify/298b8b58-3a3e-4f1d-bc11-2171fb5738bb" },
   { title: t("Python para Análise e Automação de Dados", "Python for Data Analysis and Automation"), provider: "Accenture Brasil", date: t("Set. 2026", "Sep. 2026"), link: "https://hermes.digitalinnovation.one/certificates/BN7JZWQO.pdf" },
-  { title: t("Aceleração C#", "C# Accelerator"), provider: "Trybe", date: t("Jan. 2026", "Jan. 2026"), link: "" },
-  { title: t("Apps da Web com Firebase", "Web Apps with Firebase"), provider: "Google", date: t("Mai. 2024", "May 2024"), link: "" },
-  { title: ".NET Development and QA", provider: "WEX Bootcamp", date: t("Nov. 2023", "Nov. 2023"), link: "" },
-  { title: "Full Stack Java + Angular", provider: "Santander Bootcamp", date: "2023", link: "" },
+  { title: t("Aceleração C#", "C# Accelerator"), provider: "Trybe", date: t("Jan. 2026", "Jan. 2026"), link: "https://www.credential.net/9691b02c-d8f9-48cb-9303-2bfb7b44723a" },
+  { title: t("Apps da Web com Firebase", "Web Apps with Firebase"), provider: "Google", date: t("Mai. 2024", "May 2024"), link: "https://g.dev/HenrikSantos" },
+  { title: ".NET Development and QA", provider: "WEX Bootcamp", date: t("Nov. 2023", "Nov. 2023"), link: "https://hermes.digitalinnovation.one/certificates/3E457190.pdf" },
+  { title: "Full Stack Java + Angular", provider: "Santander Bootcamp", date: "2023", link: "https://hermes.digitalinnovation.one/certificates/ED0B819D.pdf" },
 ];
 export const domains = [
   { name: t("Backend & APIs", "Backend & APIs"), number: "01", description: t("Serviços confiáveis para regras de negócio, integrações e comunicação em tempo real.", "Reliable services for business logic, integration and real-time communication."), stack: ["Node.js", "TypeScript", "NestJS", "REST", "WebSockets", "Express"] },
