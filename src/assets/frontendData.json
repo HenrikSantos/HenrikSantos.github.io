@@ -23,7 +23,10 @@
       "repositorio": "https://github.com/HenrikSantos/angular-reddit-clone",
       "link": "https://angular-reddit-clone-green.vercel.app",
       "img": "redditClone.webp",
-      "stacks": ["Angular", "Tailwind"],
+      "stacks": [
+        "Angular",
+        "Tailwind"
+      ],
       "id": 1
     },
     {
@@ -65,26 +68,13 @@
       "repositorio": "https://github.com/HenrikSantos/todo-app-with-TypeScript",
       "link": "https://todo-app-with-typescript-one.vercel.app/",
       "img": "todolistcomtypescript.webp",
-      "stacks": ["React", "Context", "TypeScript", "Bootstrap"],
+      "stacks": [
+        "React",
+        "Context",
+        "TypeScript",
+        "Bootstrap"
+      ],
       "id": 5
-    },
-    {
-      "nome": "Portal De Noticias",
-      "descricao": "Desafio técnico para a vaga de software developer voluntário na Tech Pro Bem.",
-      "repositorio": "https://github.com/HenrikSantos/portal-de-noticias",
-      "link": "https://portal-de-noticias-two.vercel.app/",
-      "img": "portaldenoticias.webp",
-      "stacks": ["React", "Next.js", "Tailwind"],
-      "id": 7
-    },
-    {
-      "nome": "Leadster SPA",
-      "descricao": "Desafio técnico para a vaga de frontend developer na Leadster.",
-      "repositorio": "https://github.com/HenrikSantos/leadster-test-spa",
-      "link": "https://leadster-test-spa.vercel.app/",
-      "img": "leadster.webp",
-      "stacks": ["React", "Next.js", "Tailwind"],
-      "id": 9
     }
   ]
 }
