@@ -37,6 +37,61 @@ function External({ href, children, className = "text-link" }: { href: string; c
 function SectionTitle({ number, label, title, subtitle }: { number: string; label: string; title: string; subtitle?: string }) {
   return <div className="section-heading"><div className="eyebrow"><span>{number}</span><span className="mini-line"/>{label}</div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>;
 }
+function HeroTitle({ first, last }: { first: string; last: string }) {
+  const [lensMap, setLensMap] = useState("");
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    const canvas = document.createElement("canvas");
+    const size = 128;
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const map = ctx.createImageData(size, size);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const dx = (x + 0.5 - size / 2) / (size / 2);
+        const dy = (y + 0.5 - size / 2) / (size / 2);
+        const r = Math.hypot(dx, dy);
+        // Radial lensing peaks just outside the horizon and falls to zero at the rim.
+        const strength = Math.exp(-Math.pow((r - 0.52) / 0.29, 2)) * Math.max(0, 1 - r) * 1.7;
+        const offset = 4 * (y * size + x);
+        map.data[offset] = Math.round(128 - 115 * dx / Math.max(r, 0.001) * strength);
+        map.data[offset + 1] = Math.round(128 - 115 * dy / Math.max(r, 0.001) * strength);
+        map.data[offset + 2] = 128;
+        map.data[offset + 3] = 255;
+      }
+    }
+    ctx.putImageData(map, 0, 0);
+    setLensMap(canvas.toDataURL("image/png"));
+  }, []);
+  const move = (event: React.PointerEvent<HTMLHeadingElement>) => {
+    if (event.pointerType === "touch" || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    const title = event.currentTarget;
+    const rect = title.getBoundingClientRect();
+    title.style.setProperty("--lens-x", (event.clientX - rect.left) + "px");
+    title.style.setProperty("--lens-y", (event.clientY - rect.top) + "px");
+    title.style.setProperty("--lens-title-width", rect.width + "px");
+    title.dataset.lensActive = "true";
+  };
+  return <h1 className="hero-title" onPointerEnter={move} onPointerMove={move}
+    onPointerLeave={(event) => { delete event.currentTarget.dataset.lensActive; }}
+    onPointerCancel={(event) => { delete event.currentTarget.dataset.lensActive; }}>
+    {first}<br/><em>{last}</em>
+    <span className="title-lens" aria-hidden="true">
+      {lensMap && <svg className="lens-filter" width="0" height="0" aria-hidden="true"><defs>
+        <filter id="hero-gravity" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feImage href={lensMap} x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="field"/>
+          <feDisplacementMap in="SourceGraphic" in2="field" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs></svg>}
+      <span className="lens-glass"><span className="lens-field" style={lensMap ? { filter: "url(#hero-gravity)" } : undefined}>
+        <span className="lens-copy">{first}<br/><em>{last}</em></span>
+      </span></span>
+      <span className="lens-horizon"/>
+      <span className="lens-rim"/>
+    </span>
+  </h1>;
+}
 function ProjectVisual({ project, lang }: { project: Project; lang: Lang }) {
   if (project.image) return <div className="project-visual image-visual"><img loading="lazy" src={"/static/images/"+project.image} alt={project.name}/><div className="image-caption"><span>PROJECT / {project.name}</span><Icon name="external" size={15}/></div></div>;
   if (project.visual==="civic") return <div className="project-visual civic-visual"><img loading="lazy" src="/static/images/reclame-cidade-logo.png" alt="Reclame Cidade"/><div className="visual-foot"><span>CIVIC TECH</span><span>{lang==="pt"?"Projeto autoral":"Independent project"}</span></div></div>;
@@ -88,7 +143,7 @@ function App() {
       <section id="inicio" className="hero wrap">
         <div className="hero-text">
           <div className="eyebrow hero-kicker"><i className="status-dot"/>{say("DESENVOLVEDOR FULL STACK · BRASIL","FULL STACK DEVELOPER · BRAZIL")}</div>
-          <h1>{say("Software com","Software with")}<br/><em>{say("propósito.","purpose.")}</em></h1>
+          <HeroTitle first={say("Software com","Software with")} last={say("propósito.","purpose.")}/>
           <p className="hero-intro">{say("Olá, sou Henrik Santos. Construo aplicações, APIs e produtos digitais que tornam processos complexos mais simples.","Hi, I'm Henrik Santos. I build applications, APIs and digital products that make complex processes simpler.")}</p>
           <div className="hero-actions"><a className="button primary" href="#projetos">{say("Conheça meu trabalho","Explore my work")}<Icon name="arrow"/></a><a className="button secondary" href={cvHref} download>{say("Currículo","Résumé")}<Icon name="down"/></a></div>
           <div className="hero-meta"><span>{say("Atualmente","Currently")} <strong>Intellux</strong></span><span className="meta-divider"/><span>{say("Fundador","Founder")} <strong>Reclame Cidade</strong></span></div>
